@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hamdiz Soft Registration</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-image: url('IMG-20260514-WA0017.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            padding: 40px;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: -1;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            animation: fade 0.5s ease;
+        }
+
+        @keyframes fade {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        h2 {
+            font-weight: 400;
+            margin-bottom: 20px;
+            color: #dddddd;
+        }
+
+        p {
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #eeeeee;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            border: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-glass {
+            background: rgba(255,255,255,0.15);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.15);
+        }
+
+        .btn-glass:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .btn-green {
+            background: #22c55e;
+            color: white;
+        }
+
+        .btn-green:hover {
+            background: #16a34a;
+        }
+
+        .btn-green:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-top: 30px;
+            margin-bottom: 30px;
+        }
+
+        .input-field {
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 18px 22px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .input-field:focus {
+            border-color: #22c55e;
+            box-shadow: 0 0 15px rgba(34,197,94,0.3);
+        }
+
+        .input-field::placeholder {
+            color: #bbbbbb;
+        }
+
+        .account-box {
+            margin-top: 30px;
+            padding: 20px;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.35);
+            line-height: 1.8;
+        }
+
+        .success {
+            color: #4ade80;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 30px;
+            background: #22c55e;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                justify-content: center;
+                padding: 20px;
+            }
+
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            h2 {
+                font-size: 1rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- PAGE 1 -->
+        <div id="page1" class="card">
+            <h1>HAMDIZ SOFT</h1>
+            <h2>Website Registration Ryudyck Empire</h2>
+
+            <p>
+                Bergabung bersama komunitas Ryudyck Empire dan buat akunmu sekarang.
+            </p>
+
+            <div class="buttons">
+                <button id="btnJoin" class="btn btn-glass">
+                    Join Marga
+                </button>
+
+                <a href="https://wa.me/6285124489745" class="btn btn-glass">
+                    Admin
+                </a>
+            </div>
+        </div>
+
+
+        <!-- PAGE 2 -->
+        <div id="page2" class="card hidden">
+            <h1>REGISTRASI</h1>
+            <h2>Buat akun baru</h2>
+
+            <div class="input-group">
+                <input
+                    type="text"
+                    id="inputNama"
+                    class="input-field"
+                    placeholder="Masukkan nama"
+                >
+
+                <input
+                    type="number"
+                    id="inputUmur"
+                    class="input-field"
+                    placeholder="Masukkan umur"
+                    min="10"
+                    max="99"
+                >
+            </div>
+
+            <button id="btnDaftar" class="btn btn-green" disabled>
+                Daftar Sekarang
+            </button>
+        </div>
+
+
+        <!-- PAGE 3 -->
+        <div id="page3" class="card hidden">
+            <h1>AKUN BERHASIL</h1>
+            <p class="success">
+                Registrasi berhasil dibuat.
+            </p>
+
+            <div class="account-box">
+                <div><strong>Nama:</strong> <span id="akunNama"></span></div>
+                <div><strong>Umur:</strong> <span id="akunUmur"></span></div>
+                <div><strong>ID Akun:</strong> <span id="akunId"></span></div>
+                <div><strong>Status:</strong> Aktif</div>
+
+                <div class="badge">
+                    MEMBER RYUDYCK EMPIRE
+                </div>
+            </div>
+
+            <div class="buttons" style="margin-top: 30px;">
+                <a
+                    href="https://chat.whatsapp.com/JQlMF2RJ54V0o0bjmu6g5r"
+                    class="btn btn-green"
+                >
+                    Masuk Grup WhatsApp
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+
+    <script>
+
+        const page1 = document.getElementById('page1');
+        const page2 = document.getElementById('page2');
+        const page3 = document.getElementById('page3');
+
+        const btnJoin = document.getElementById('btnJoin');
+        const btnDaftar = document.getElementById('btnDaftar');
+
+        const inputNama = document.getElementById('inputNama');
+        const inputUmur = document.getElementById('inputUmur');
+
+        const akunNama = document.getElementById('akunNama');
+        const akunUmur = document.getElementById('akunUmur');
+        const akunId = document.getElementById('akunId');
+
+
+        // PINDAH KE PAGE REGISTER
+        btnJoin.addEventListener('click', () => {
+            page1.classList.add('hidden');
+            page2.classList.remove('hidden');
+        });
+
+
+        // VALIDASI INPUT
+        function checkInputs() {
+
+            const nama = inputNama.value.trim();
+            const umur = parseInt(inputUmur.value);
+
+            if (
+                nama.length >= 3 &&
+                umur >= 10 &&
+                umur <= 99
+            ) {
+                btnDaftar.disabled = false;
+            } else {
+                btnDaftar.disabled = true;
+            }
+        }
+
+
+        inputNama.addEventListener('input', checkInputs);
+        inputUmur.addEventListener('input', checkInputs);
+
+
+        // GENERATE ID AKUN
+        function generateID() {
+            return 'HMDZ-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+        }
+
+
+        // REGISTER AKUN
+        btnDaftar.addEventListener('click', () => {
+
+            btnDaftar.disabled = true;
+
+            const dataAkun = {
+                nama: inputNama.value.trim(),
+                umur: inputUmur.value.trim(),
+                id: generateID(),
+                status: 'Aktif',
+                tanggal: new Date().toLocaleString()
+            };
+
+
+            // SIMPAN KE LOCAL STORAGE
+            localStorage.setItem(
+                'akunRyudyck',
+                JSON.stringify(dataAkun)
+            );
+
+
+            // TAMPILKAN DATA
+            akunNama.textContent = dataAkun.nama;
+            akunUmur.textContent = dataAkun.umur;
+            akunId.textContent = dataAkun.id;
+
+
+            // PINDAH PAGE
+            page2.classList.add('hidden');
+            page3.classList.remove('hidden');
+        });
+
+
+        // AUTO LOGIN JIKA SUDAH PUNYA AKUN
+        const akunTersimpan = localStorage.getItem('akunRyudyck');
+
+        if (akunTersimpan) {
+
+            const akun = JSON.parse(akunTersimpan);
+
+            akunNama.textContent = akun.nama;
+            akunUmur.textContent = akun.umur;
+            akunId.textContent = akun.id;
+
+            page1.classList.add('hidden');
+            page2.classList.add('hidden');
+            page3.classList.remove('hidden');
+        }
+
+    </script>
+
+</body>
+</html>
